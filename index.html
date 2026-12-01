@@ -255,6 +255,63 @@ button{font-family:inherit;cursor:pointer}
   .fpkg-save{margin-top:0}
 }
 
+/* ============================================================
+   VORWEIHNACHTS-AKTION
+   ============================================================ */
+.aktion{position:relative;overflow:hidden;color:var(--cream);
+  background:radial-gradient(70% 60% at 85% 0%,rgba(194,161,94,.22),transparent 60%),
+             radial-gradient(60% 50% at 0% 100%,rgba(194,161,94,.12),transparent 60%),
+             linear-gradient(160deg,var(--forest-deep),var(--forest-2) 60%,#2C523B)}
+.aktion .container{position:relative}
+.aktion .section-title{color:#fff}
+.aktion .script{color:var(--gold-soft)}
+.aktion-datum{display:inline-block;margin-bottom:1rem;padding:.45rem 1.1rem;border:1px solid rgba(228,211,174,.55);border-radius:999px;
+  font-size:.74rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-soft)}
+.aktion-intro{max-width:600px;margin:1.3rem auto 0;color:rgba(247,242,233,.85);line-height:1.75}
+.aktion-deko{position:absolute;color:var(--gold-soft);opacity:.55;pointer-events:none}
+.aktion-deko-1{width:22px;top:72px;left:9%}
+.aktion-deko-2{width:14px;top:150px;right:12%;opacity:.4}
+.aktion-deko-3{width:12px;bottom:90px;left:16%;opacity:.35}
+.aktion-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.1rem;margin-top:2.8rem}
+.aktion-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:.15rem;
+  padding:1.5rem 1.4rem 1.35rem;border-radius:var(--radius);cursor:pointer;
+  background:rgba(251,248,241,.06);border:1px solid rgba(228,211,174,.35);
+  transition:transform .3s ease,background .3s ease,border-color .3s ease}
+.aktion-card:hover,.aktion-card:focus-visible{transform:translateY(-4px);background:rgba(251,248,241,.11);border-color:var(--gold-soft);outline:none}
+.aktion-card::after{content:"+ Zur Buchung";position:absolute;top:.8rem;right:.8rem;font-size:.6rem;font-weight:600;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--forest-deep);background:var(--gold-soft);border-radius:999px;padding:.22rem .55rem;
+  opacity:0;transform:translateY(-3px);transition:opacity .25s,transform .25s}
+.aktion-card:hover::after,.aktion-card:focus-visible::after{opacity:1;transform:none}
+.aktion-kat{font-size:.64rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-soft);opacity:.9}
+.aktion-name{font-family:var(--font-display);font-size:1.3rem;font-weight:600;color:#fff;line-height:1.25;margin-top:.15rem}
+.aktion-sub{font-size:.85rem;color:rgba(247,242,233,.75)}
+.aktion-preis{display:flex;align-items:baseline;flex-wrap:wrap;gap:.2rem .6rem;margin-top:auto;padding-top:1rem}
+.aktion-preis b{font-family:var(--font-display);font-size:2.1rem;font-weight:700;color:var(--gold-soft);line-height:1}
+.aktion-statt{font-size:.85rem;color:rgba(247,242,233,.62)}
+.aktion-statt s{text-decoration-thickness:1px}
+.aktion-pro{font-size:.78rem;color:rgba(247,242,233,.75)}
+.aktion-facts{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem 2.2rem;margin:2.4rem 0 0;padding:0;list-style:none}
+.aktion-facts li{display:flex;align-items:center;gap:.6rem;font-size:.92rem;color:rgba(247,242,233,.88)}
+.aktion-facts li b{color:#fff;font-weight:600}
+.aktion-facts svg{width:22px;height:22px;flex:none;color:var(--gold-soft)}
+.aktion-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:.9rem;margin-top:2.2rem}
+.aktion-klein{max-width:640px;margin:1.6rem auto 0;text-align:center;font-size:.76rem;line-height:1.6;color:rgba(247,242,233,.6)}
+.voucher-card .voucher-aktion{margin-top:.9rem;padding:.75rem 1rem;border-left:3px solid var(--gold-soft);background:rgba(228,211,174,.1);
+  border-radius:0 var(--radius-sm) var(--radius-sm) 0;font-size:.9rem;line-height:1.6;color:rgba(247,242,233,.9)}
+.voucher-card .voucher-aktion b{color:var(--gold-soft);font-weight:600}
+.voucher-card .voucher-aktion a{color:var(--gold-soft);font-weight:600;white-space:nowrap;border-bottom:1px solid rgba(228,211,174,.5)}
+.voucher-card .voucher-aktion a:hover{color:#fff;border-color:#fff}
+@media (max-width:1100px){ .aktion-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:560px){
+  .aktion-grid{grid-template-columns:minmax(0,1fr);gap:.85rem}
+  .aktion-card{padding:1.25rem 1.2rem 1.15rem}
+  .aktion-preis{padding-top:.7rem}
+  .aktion-facts{flex-direction:column;align-items:flex-start;max-width:320px;margin-left:auto;margin-right:auto}
+  .aktion-cta .btn{width:100%;justify-content:center}
+  .aktion-deko-1{left:6%;top:48px}
+  .aktion-deko-3{display:none}
+}
+
 /* ---------- Urlaubs-Hinweis ---------- */
 .vacation{
   position:relative;z-index:5;
@@ -1405,19 +1462,15 @@ dialog.legal::backdrop{background:rgba(22,41,31,.6);backdrop-filter:blur(4px)}
      verschwindet automatisch nach diesem Datum. Ganz entfernen:
      dieses <aside> löschen.
 ============================================================ -->
-<aside class="vacation" id="vacationNotice" data-from="2026-11-18" data-until="2026-11-29" role="status">
+<aside class="vacation promo-bar" id="aktionNotice" data-aktion role="status">
   <div class="container vacation-inner">
     <span class="vacation-icon" aria-hidden="true">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-        <circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/>
-        <path d="M12 2.4v2.6M12 19v2.6M2.4 12H5M19 12h2.6M5.2 5.2l1.8 1.8M17 17l1.8 1.8M18.8 5.2 17 7M7 17l-1.8 1.8"/>
-      </svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="9" width="17" height="11.5" rx="1.6"/><path d="M2.8 9h18.4v-3H2.8zM12 6v14.5"/><path d="M12 6c-1.6-2.9-5.6-3.2-5.6-.8C6.4 6.6 9.6 6 12 6Zm0 0c1.6-2.9 5.6-3.2 5.6-.8 0 1.4-3.2.8-5.6.8Z"/></svg>
     </span>
     <p class="vacation-text">
-      <b>Urlaub vom 18.11. bis 29.11.</b>
-      <span>Terminanfragen und Buchungen sind selbstverständlich auch während dieser Zeit möglich.
-      Ich freue mich darauf, Sie nach meinem Urlaub begrüßen zu dürfen.</span>
-      <a class="vacation-link" href="#fusspflege">Neu ab 15. Dezember: Kosmetische Fußpflege&nbsp;→</a>
+      <b>Vorweihnachts-Aktion vom 16. bis 20.12.</b>
+      <span>Ganzkörpermassage ab 60&nbsp;€ und Maderotherapie-Pakete zum Aktionspreis – auch als Gutschein. Nur 15 Termine.</span>
+      <a class="vacation-link" href="#aktion">Zur Aktion&nbsp;→</a>
     </p>
   </div>
 </aside>
@@ -1455,6 +1508,72 @@ dialog.legal::backdrop{background:rgba(22,41,31,.6);backdrop-filter:blur(4px)}
   </div>
   <div class="hero-scroll" aria-hidden="true">Entdecken</div>
 </section>
+
+<!-- ============================================================
+     VORWEIHNACHTS-AKTION 16.–20.12.2026
+     Sichtbar bis data-until; danach entfernt das Skript alle
+     Elemente mit data-aktion (Banner, Sektion, Formular-Gruppe,
+     Gutschein-Hinweis). Aktionsleistungen sind im Formular nur
+     für Termine zwischen data-from und data-until wählbar.
+============================================================ -->
+<section class="section aktion" id="aktion" data-aktion data-from="2026-12-16" data-until="2026-12-20">
+  <svg class="aktion-deko aktion-deko-1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5 13.6 10.4 22.5 12 13.6 13.6 12 22.5 10.4 13.6 1.5 12 10.4 10.4Z" fill="currentColor"/></svg>
+  <svg class="aktion-deko aktion-deko-2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5 13.6 10.4 22.5 12 13.6 13.6 12 22.5 10.4 13.6 1.5 12 10.4 10.4Z" fill="currentColor"/></svg>
+  <svg class="aktion-deko aktion-deko-3" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5 13.6 10.4 22.5 12 13.6 13.6 12 22.5 10.4 13.6 1.5 12 10.4 10.4Z" fill="currentColor"/></svg>
+  <div class="container">
+    <div class="center reveal">
+      <span class="aktion-datum">16. – 20. Dezember</span>
+      <h2 class="section-title">Vorweihnachts-Aktion</h2>
+      <p class="script">Vor den Feiertagen noch einmal durchatmen.</p>
+      <hr class="gold-divider">
+      <p class="aktion-intro">Nur an diesen fünf Tagen: ausgewählte Behandlungen zum Aktionspreis – für Sie selbst oder als Gutschein für einen lieben Menschen.</p>
+    </div>
+
+    <div class="aktion-grid reveal d1">
+        <div class="aktion-card addable" role="button" tabindex="0" data-service="Weihnachtsaktion – Ganzkörpermassage 60 Min. (60 €)" data-price="60">
+          <span class="aktion-kat">Massage</span>
+          <b class="aktion-name">Ganzkörpermassage</b>
+          <span class="aktion-sub">60 Minuten</span>
+          <span class="aktion-preis"><b>60&nbsp;€</b><span class="aktion-statt">statt <s>70&nbsp;€</s></span></span>
+          <span class="aktion-pro">Sie sparen 10&nbsp;€</span>
+        </div>
+        <div class="aktion-card addable" role="button" tabindex="0" data-service="Weihnachtsaktion – Ganzkörpermassage 90 Min. (75 €)" data-price="75">
+          <span class="aktion-kat">Massage</span>
+          <b class="aktion-name">Ganzkörpermassage</b>
+          <span class="aktion-sub">90 Minuten</span>
+          <span class="aktion-preis"><b>75&nbsp;€</b><span class="aktion-statt">statt <s>85&nbsp;€</s></span></span>
+          <span class="aktion-pro">Sie sparen 10&nbsp;€</span>
+        </div>
+        <div class="aktion-card addable" role="button" tabindex="0" data-service="Weihnachtsaktion – Maderotherapie 5er-Paket (300 €)" data-price="300">
+          <span class="aktion-kat">Maderotherapie</span>
+          <b class="aktion-name">5er-Paket</b>
+          <span class="aktion-sub">5 Behandlungen à 50 Min.</span>
+          <span class="aktion-preis"><b>300&nbsp;€</b><span class="aktion-statt">statt <s>325&nbsp;€</s></span></span>
+          <span class="aktion-pro">60&nbsp;€ / Behandlung</span>
+        </div>
+        <div class="aktion-card addable" role="button" tabindex="0" data-service="Weihnachtsaktion – Maderotherapie 10er-Paket (550 €)" data-price="550">
+          <span class="aktion-kat">Maderotherapie</span>
+          <b class="aktion-name">10er-Paket</b>
+          <span class="aktion-sub">10 Behandlungen à 50 Min.</span>
+          <span class="aktion-preis"><b>550&nbsp;€</b><span class="aktion-statt">statt <s>600&nbsp;€</s></span></span>
+          <span class="aktion-pro">55&nbsp;€ / Behandlung</span>
+        </div>
+    </div>
+
+    <ul class="aktion-facts reveal d2">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span><b>Nur für Termine</b> vom 16. bis 20.12.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span><b>Begrenzt</b> auf 15 Termine</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="9" width="17" height="11.5" rx="1.6"/><path d="M2.8 9h18.4v-3H2.8zM12 6v14.5"/></svg><span><b>Auch als Gutschein</b> – ideal zu Weihnachten</span></li>
+    </ul>
+
+    <div class="aktion-cta reveal d2">
+      <a class="btn btn-gold" href="#buchung">Aktions-Termin anfragen</a>
+      <a class="btn btn-outline-light" href="https://wa.me/4915510203946?text=Hallo%20Mirjana%2C%20ich%20m%C3%B6chte%20einen%20Gutschein%20zum%20Preis%20der%20Vorweihnachts-Aktion%20bestellen." target="_blank" rel="noopener">Gutschein anfragen</a>
+    </div>
+    <p class="aktion-klein">Die Aktionspreise gelten ausschließlich für Termine vom 16. bis 20. Dezember 2026 und auch für Gutscheine. Die Zahl der Aktionstermine ist auf 15 begrenzt. Alle übrigen Preise bleiben unverändert.</p>
+  </div>
+</section>
+
 
 <!-- ============================================================
      ÜBER MICH
@@ -1794,11 +1913,7 @@ dialog.legal::backdrop{background:rgba(22,41,31,.6);backdrop-filter:blur(4px)}
       </div>
 
       <div class="booking-body">
-        <p class="booking-vacation" id="bookingVacation">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 15h-2v-2h2Zm0-4h-2V7h2Z"/></svg>
-          <span><b>Hinweis:</b> Vom <b>18.11. bis 29.11.</b> bin ich im Urlaub – Termine in diesem Zeitraum sind nicht wählbar.
-          Ab dem <b>30.11.</b> bin ich wieder für Sie da. Ihre Anfrage können Sie aber jederzeit senden.</span>
-        </p>
+        
         <div class="form-grid">
           <div class="field full">
             <label>Behandlung(en) * <small>– eine oder mehrere wählen</small></label>
@@ -1806,6 +1921,12 @@ dialog.legal::backdrop{background:rgba(22,41,31,.6);backdrop-filter:blur(4px)}
               <div class="chips" id="bServiceChips" data-empty="Noch keine Behandlung gewählt – oben in der Preisliste antippen oder hier hinzufügen."></div>
               <select id="bServiceAdd" aria-label="Behandlung hinzufügen">
                 <option value="" selected disabled>+ Behandlung hinzufügen …</option>
+                <optgroup label="Vorweihnachts-Aktion – nur 16.–20.12." data-aktion>
+                  <option data-price="60">Weihnachtsaktion – Ganzkörpermassage 60 Min. (60 €)</option>
+                  <option data-price="75">Weihnachtsaktion – Ganzkörpermassage 90 Min. (75 €)</option>
+                  <option data-price="300">Weihnachtsaktion – Maderotherapie 5er-Paket (300 €)</option>
+                  <option data-price="550">Weihnachtsaktion – Maderotherapie 10er-Paket (550 €)</option>
+                </optgroup>
                 <optgroup label="Massagen">
                   <option data-price="40">Rückenmassage – 30 Min. (40 €)</option>
                   <option data-price="50">Rückenmassage – 45 Min. (50 €)</option>
@@ -1928,6 +2049,7 @@ dialog.legal::backdrop{background:rgba(22,41,31,.6);backdrop-filter:blur(4px)}
       <div class="voucher-main">
         <span class="script voucher-script">Wellness-Gutschein</span>
         <p>Ob Geburtstag, Dankeschön oder einfach so: Ein Gutschein für eine Massage oder Maderotherapie ist ein Geschenk, das wirklich guttut. Behandlung und Wert frei wählbar – liebevoll gestaltet und bereit zum Überreichen.</p>
+        <p class="voucher-aktion" data-aktion><b>Vorweihnachts-Aktion:</b> Die Aktionspreise für Ganzkörpermassage und Maderotherapie-Pakete gelten auch für Gutscheine. <a href="#aktion">Zur Aktion&nbsp;→</a></p>
         <a class="btn btn-gold" href="https://wa.me/4915510203946?text=Hallo%20Mirjana%2C%20ich%20m%C3%B6chte%20gerne%20einen%20Wellness-Gutschein%20verschenken.%20K%C3%B6nnen%20Sie%20mir%20mehr%20dazu%20sagen%3F" target="_blank" rel="noopener">Gutschein anfragen</a>
       </div>
       <div class="voucher-side" aria-hidden="true">
@@ -2437,6 +2559,17 @@ dialog.legal::backdrop{background:rgba(22,41,31,.6);backdrop-filter:blur(4px)}
   var today = new Date();
   var iso = today.getFullYear() + "-" + String(today.getMonth()+1).padStart(2,"0") + "-" + String(today.getDate()).padStart(2,"0");
 
+  /* ---------- Vorweihnachts-Aktion: nur bis data-until sichtbar, nur im Zeitraum buchbar ---------- */
+  var aktionSec = document.getElementById("aktion");
+  var AKTION = aktionSec ? { from: aktionSec.getAttribute("data-from"), until: aktionSec.getAttribute("data-until") } : null;
+  if(AKTION && iso > AKTION.until){
+    document.querySelectorAll("[data-aktion]").forEach(function(el){ el.remove(); });
+    AKTION = null;
+  }
+  function hasAktion(){
+    return selected.some(function(x){ return x.name.indexOf("Weihnachtsaktion") === 0; });
+  }
+
   /* ---------- Kosmetische Fußpflege: erst ab Starttermin buchbar ---------- */
   var fussSec = document.getElementById("fusspflege");
   var FUSS_START = fussSec ? fussSec.getAttribute("data-start") : null;
@@ -2574,6 +2707,11 @@ dialog.legal::backdrop{background:rgba(22,41,31,.6);backdrop-filter:blur(4px)}
       setDateError("Vom " + shortDE(VACATION.from) + " bis " + shortDE(VACATION.until) +
                    " bin ich im Urlaub. Bitte wählen Sie ein Datum ab dem " + shortDE(firstAfterVacation) + " – " +
                    "Ihre Anfrage können Sie aber jederzeit senden.");
+      return false;
+    }
+    if(AKTION && hasAktion() && (fDate.value < AKTION.from || fDate.value > AKTION.until)){
+      setDateError("Die Vorweihnachts-Aktion gilt nur für Termine vom " + shortDE(AKTION.from) + " bis " + shortDE(AKTION.until) +
+                   " – bitte wählen Sie ein Datum in diesem Zeitraum.");
       return false;
     }
     if(FUSS_START && fDate.value < FUSS_START && hasFuss()){
